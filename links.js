@@ -2,7 +2,7 @@ const LINKS = [
   {
     name: "Instagram",
     about: "Short videos of the build",
-    url: "",
+    url: "https://www.instagram.com/project.dume/",
   },
   {
     name: "YouTube",
@@ -12,7 +12,7 @@ const LINKS = [
   {
     name: "GitHub",
     about: "All of our code",
-    url: "",
+    url: "https://github.com/D-U-M-E",
   },
   {
     name: "LinkedIn",
