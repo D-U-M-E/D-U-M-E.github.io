@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How D.U.M.E. sees and hears</title>
+<meta name="description" content="The part of our wheelchair robot that finds people, measures how far away they are, and understands spoken orders.">
+<meta property="og:title" content="How D.U.M.E. sees and hears">
+<meta property="og:description" content="It finds people, measures how far away they are, and understands spoken orders.">
+<meta property="og:image" content="https://d-u-m-e.github.io/perception/demo.jpg">
+<meta name="theme-color" content="#1550b8">
+<link rel="icon" href="../assets/icon.png">
+<link rel="stylesheet" href="../style.css">
+<style>
+.eyes{background:var(--tarp);color:#fff;padding-top:26px}
+.eyes .top{position:static;margin-bottom:clamp(50px,8vw,110px)}
+.eyes h1{font-size:clamp(40px,6.4vw,96px);max-width:11em}
+.eyes .lead{margin:26px 0 clamp(36px,5vw,64px)}
+.eyes video{display:block;width:100%;background:var(--navy)}
+.eyes figcaption{margin-top:16px;max-width:42em}
+figure{margin:0}
+.does{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,5vw,80px) clamp(30px,7vw,120px)}
+.does h2{grid-column:1/-1}
+.does h3{font-size:clamp(22px,2vw,30px);line-height:1.2;margin:0 0 .4em}
+.does p{margin:0}
+.sends code{font:500 clamp(15px,1.25vw,20px)/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.sends td:last-child{width:64%}
+.build{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.5vw,40px)}
+.build h2{grid-column:1/-1;margin-bottom:.3em}
+.build img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
+.build figcaption{margin-top:12px}
+.notyet{background:var(--navy);color:#fff}
+.notyet h2{margin-bottom:.7em}
+.notyet ul{margin:0;padding:0;list-style:none;max-width:44em}
+.notyet li{padding:.7em 0;border-top:2px solid #40547f}
+.notyet p{margin:2em 0 0}
+footer{background:var(--stripe);color:var(--navy)}
+footer a{font-weight:700}
+@media (max-width:800px){.does,.build{grid-template-columns:1fr}.sends td:last-child{width:auto}}
+</style>
+</head>
+<body>
+
+<header class="eyes" style="padding-left:var(--side);padding-right:var(--side);padding-bottom:clamp(60px,8vw,120px)">
+  <div class="top"><a class="logo" href="../">D.U.M.E.</a><a class="toplink" href="../">The whole project</a></div>
+  <h1>It sees you, and it knows how far away you are.</h1>
+  <p class="lead">This is the part of our wheelchair robot that sees and hears. It finds people and objects, measures where they are, and understands spoken orders.</p>
+  <figure>
+    <video src="demo.mp4" poster="demo.jpg" autoplay muted loop playsinline controls aria-label="A person walking in front of the camera while the program marks their angle and distance"></video>
+    <figcaption>On the left is what the camera sees. On the right is distance: red is close, blue is far, and black means it couldn't measure.</figcaption>
+  </figure>
+</header>
+
+<main>
+  <section class="does">
+    <h2>What it can do right now</h2>
+    <div><h3>Find people</h3><p>It gives their angle and distance, like &ldquo;20 degrees left, 2.1 metres&rdquo;. YOLO spots them, and an old Xbox 360 Kinect measures the distance.</p></div>
+    <div><h3>Find objects</h3><p>It spots big things like chairs, couches and tables from across the room. Cups and phones only count when they're within 1.25 metres.</p></div>
+    <div><h3>Listen</h3><p>Say &ldquo;Hey Dummy, go to the kitchen&rdquo; and Whisper writes it down. If you don't say its name, it ignores you.</p></div>
+    <div><h3>Pick itself back up</h3><p>If the microphone gets unplugged, it keeps trying until it's back. If the Kinect drops out, it switches to a webcam, but then it can't measure distance.</p></div>
+  </section>
+
+  <section class="plan sends">
+    <h2>What it tells the rest of the robot</h2>
+    <table>
+      <tr><td>People</td><td><code>{"count": 1, "where": ["20 degrees left"], "degrees": [20], "meters": [2.1]}</code></td></tr>
+      <tr><td>Objects</td><td><code>{"objects": [{"name": "chair", "degrees": -12, "meters": 1.8}]}</code></td></tr>
+      <tr><td>Orders</td><td><code>{"action": "go", "place": "kitchen", "text": "go to the kitchen"}</code></td></tr>
+    </table>
+    <p>These go out through ROS 2, so every other part of the robot can read them.</p>
+  </section>
+
+  <section class="build">
+    <h2>What it's going on</h2>
+    <figure><img src="wheelchair.jpg" alt="The complete power wheelchair" loading="lazy"><figcaption>The wheelchair we started with</figcaption></figure>
+    <figure><img src="base.jpg" alt="The wheelchair base with a laptop and wiring on top" loading="lazy"><figcaption>The base, with a laptop on top</figcaption></figure>
+    <figure><img src="wiring.jpg" alt="An Arduino wired to the opened joystick" loading="lazy"><figcaption>An Arduino wired to the joystick</figcaption></figure>
+  </section>
+
+  <section class="notyet">
+    <h2>What it can't do yet</h2>
+    <ul>
+      <li>It doesn't drive the wheelchair. Something still has to turn these messages into movement.</li>
+      <li>It hears &ldquo;kitchen&rdquo;, but it has no map, so it doesn't know where the kitchen is.</li>
+      <li>Orders take two or three seconds to go through.</li>
+      <li>It only sees about 31 degrees to each side.</li>
+      <li>It still makes mistakes. During this demo it reported a dog, and there wasn't one.</li>
+    </ul>
+    <p>We're also not trusting any of this with safety. The robot gets a physical stop button.</p>
+  </section>
+</main>
+
+<footer><p>Want to see the rest? <a href="../">Go to the D.U.M.E. home page.</a></p></footer>
+</body>
+</html>
