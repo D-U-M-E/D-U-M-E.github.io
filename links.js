@@ -7,7 +7,7 @@ const LINKS = [
   {
     name: "YouTube",
     about: "The longer videos",
-    url: "",
+    url: "https://www.youtube.com/@D-U-M-E-r4r",
   },
   {
     name: "GitHub",
@@ -22,12 +22,12 @@ const LINKS = [
   {
     name: "TikTok",
     about: "Same videos, more chaos",
-    url: "",
+    url: "https://www.tiktok.com/@d.u.m.e_industries?is_from_webapp=1&sender_device=pc",
   },
   {
     name: "Email",
     about: "Questions, parts, advice",
     // for an email, start with mailto:   example: "mailto:you@gmail.com"
-    url: "",
+    url: "mailto:dume.industries.team@gmail.com",
   },
 ];
