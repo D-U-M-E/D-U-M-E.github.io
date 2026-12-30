@@ -17,7 +17,7 @@ const LINKS = [
   {
     name: "LinkedIn",
     about: "For the serious people",
-    url: "",
+    url: "https://www.linkedin.com/company/project-dume",
   },
   {
     name: "TikTok",
